@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>For You</title>
+ <style>
+ :root {
+ --primary-pink: #ff4d94;
+ --dark-bg: #1a0a1a;
+ --card-bg: #2d132c;
+ }
+ body {
+ margin: 0;
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ background-color: var(--dark-bg);
+ color: white;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ height: 100vh;
+ overflow: hidden;
+ text-align: center;
+ }
+ .screen {
+ display: none;
+ flex-direction: column;
+ align-items: center;
+ width: 90%;
+ max-width: 400px;
+ animation: fadeIn 0.5s ease;
+ }
+ .active { display: flex; }
+ /* Welcome Screen */
+ .mascot { width: 150px; margin-bottom: 20px; }
+ h1 { font-size: 1.8rem; margin-bottom: 10px; }
+ .pink-text { color: var(--primary-pink); }
+
+ button {
+ background-color: var(--primary-pink);
+ color: white;
+ border: none;
+ padding: 12px 30px;
+ border-radius: 25px;
+ font-size: 1rem;
+ font-weight: bold;
+ cursor: pointer;
+ margin-top: 20px;
+ transition: transform 0.2s;
+ }
+ button:active { transform: scale(0.95); }
+ /* Progress Screen */
+ .progress-container {
+ width: 100%;
+ height: 20px;
+ background: #444;
+ border-radius: 10px;
+ margin: 20px 0;
+ overflow: hidden;
+ }
+ .progress-bar {
+ width: 0%;
+ height: 100%;
+ background: linear-gradient(90deg, #ff4d94, #ff80b3);
+ transition: width 0.1s linear;
+ }
+ /* Message Screen */
+ .message-box {
+ background: var(--card-bg);
+ width: 100%;
+ padding: 15px;
+ margin: 10px 0;
+ border-radius: 12px;
+ cursor: pointer;
+ border: 1px solid #444;
+ }
+ .hidden-text { display: none; }
+ /* Envelope */
+ .envelope {
+ font-size: 80px;
+ cursor: pointer;
+ transition: transform 0.3s;
+ }
+ .final-note {
+ background: white;
+ color: #333;
+ padding: 20px;
+ border-radius: 15px;
+ display: none;
+ margin-top: 20px;
+ line-height: 1.6;
+ }
+ @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+ </style>
+</head>
+<body>
+ <div id="screen1" class="screen active">
+ <div class="mascot">
+</div>
+ <h1>Hey <span class="pink-text">Khushi</span>, cutiepie</h1>
+ <p>Do you even know how cute you are?</p>
+ <button onclick="startApp()">Let's check
+</button>
+ </div>
+ <div id="screen2" class="screen">
+ <p id="progress-status">Measuring your cuteness...</p>
+ <div class="progress-container">
+ <div id="bar" class="progress-bar"></div>
+ </div>
+ <h2 id="percentage">0%</h2>
+ <button id="cont-btn" style="display:none;" onclick="nextScreen(3)">Continue ➜</
+button>
+ </div>
+ <div id="screen3" class="screen">
+ <p>Tap each one to reveal</p>
+ <div class="message-box" onclick="reveal(this)">
+ <span class="hidden-text">I'm
+really sorry da baby girl</span></div>
+ <div class="message-box" onclick="reveal(this)"> <span class="hidden-text">I
+promise I'll be better for you.</span></div>
+ <div class="message-box" onclick="reveal(this)"> <span class="hidden-text">You
+mean so much to me sweetheart</span></div>
+ <button id="see-more" style="visibility: hidden;" onclick="nextScreen(4)">See more
+➜</button>
+ </div>
+ <div id="screen4" class="screen">
+ <p>A little note for you</p>
+ <div class="envelope" onclick="openLetter()">
+</div>
+ <div id="letter" class="final-note">
+ Stay with me da baby. I really can't imagine a tomorrow without you. You make my life
+so much better da baby. <br><br>
+ <strong>I LOVE YOUUUUU
+</strong>
+ </div>
+ </div>
+ <script>
+ let revealsDone = 0;
+ function nextScreen(num) {
+ document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+ document.getElementById('screen' + num).classList.add('active');
+ }
+ function startApp() {
+ nextScreen(2);
+ let bar = document.getElementById('bar');
+ let pct = document.getElementById('percentage');
+ let val = 0;
+ let interval = setInterval(() => {
+ val += 1;
+ bar.style.width = val + "%";
+ pct.innerText = val + "%";
+ if (val === 120) {
+ clearInterval(interval);
+ document.getElementById('progress-status').innerText = "
+ WARNING: TOO
+CUTTE TO HANDLE";
+ document.getElementById('cont-btn').style.display = "block";
+ }
+ }, 30);
+ }
+ function reveal(el) {
+ el.querySelector('.hidden-text').style.display = "inline";
+ revealsDone++;
+ if(revealsDone >= 3) {
+ document.getElementById('see-more').style.visibility = "visible";
+ }
+ }
+ function openLetter() {
+ document.querySelector('.envelope').style.display = "none";
+ document.getElementById('letter').style.display = "block";
+ }
+ </script>
+</body>
+</html>
